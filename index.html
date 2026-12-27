@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1018"><title>Vins Atlas · Билды Terraria</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--bg:#0c0f17;--p:#141823;--edge:#292e3d;--dim:#a6adbf;--lit:#79e4ca;--white:#f1f2fa}body{margin:0;background:var(--bg);font:15px/1.5 "Inter","Segoe UI",Arial,sans-serif;color:var(--white)}button,input,select{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}button{border:1px solid transparent;background:none;border-radius:9px;padding:8px 12px;transition:background .15s,border-color .15s}button:hover{background:#252b3b}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lit);outline-offset:2px}a{color:var(--lit);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(34px,4.35vw,62px);margin:7px 0 9px;letter-spacing:-.055em}small,.dim{color:var(--dim)}small{font-size:13px}svg{flex-shrink:0;vertical-align:middle}.row,button,.brand{display:flex;align-items:center;gap:9px}.wrap{width:min(1310px,94%);margin:auto}.push{margin-left:auto}.icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}header{border-bottom:1px solid #202533;background:#10131c}header .wrap{height:68px;gap:10px}header button{font-size:14px;color:#c9cede}.brand{font-size:21px;letter-spacing:-.9px;font-weight:800;padding:0;color:white;white-space:nowrap}.brand b{color:var(--lit)}.brand:hover{background:transparent}.search{border-color:var(--edge);background:#181c28;padding:9px 12px;width:min(29vw,330px);color:var(--dim);margin-right:8px}kbd{margin-left:auto;padding:0 5px;border:1px solid #414756;border-radius:4px;font-size:12px}
+.hero{position:relative;isolation:isolate;border-radius:19px;overflow:hidden;min-height:190px;display:flex;align-items:center;margin:24px 0 20px;border:1px solid #393352;background:#262044;padding:30px 36px}
+#sky,.hero:after{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}.hero:after{content:'';background:linear-gradient(90deg,#101224fa,#171631da 28%,#23194355 55%,transparent 75%);z-index:-1}.kicker{color:var(--lit);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750}.hero p{color:#d6d5eb;font-size:15px;max-width:510px}.hero .kicker{color:#c9b9ff}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tabs button{color:#b3bbce;font-weight:600;border:1px solid var(--edge);padding:10px 16px;background:#151925;justify-content:center}.tabs button:hover{background:#222839}.tabs .on{background:#1a3335;border-color:#488778;color:#96f2db}.dot{width:8px;height:8px;border-radius:3px;background:var(--tone);box-shadow:0 0 10px color-mix(in srgb,var(--tone) 35%,transparent);transform:rotate(45deg)}#modes{margin-bottom:19px}#modes button{font-size:14px}#modeinfo{margin-left:auto;display:flex;align-items:center;font-size:13px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:268px minmax(0,1fr);gap:22px;align-items:start}.panel,aside{border:1px solid var(--edge);border-radius:16px;background:var(--p);min-width:0}aside{padding:17px 11px 11px}aside h3{font-size:17px;padding:3px 8px 13px}aside .group{color:#949cb2;font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;padding:16px 11px 7px}#steps{max-height:calc(100vh - 112px);min-height:400px;overflow:auto;scrollbar-width:thin;scrollbar-color:#363c4d transparent}#steps button{color:#bcc4d6;font-size:14px;min-height:39px;width:100%;text-align:left;padding:8px;gap:10px;line-height:1.28}#steps .on{background:#203539;border:1px solid #315651;color:#96f1d8;font-weight:600}.num{font:12px monospace;letter-spacing:-.4px;color:#838ea6}.on .num,.yes .num{color:var(--lit)}.stageArea{display:none}main{min-width:0}#classes{gap:6px;margin-bottom:15px}#classes button{font-size:13px;flex:1;padding:10px 8px;gap:6px}#classes .on{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 10%,var(--p));color:var(--cc)}
+.panel{padding:24px}.top{align-items:flex-start}.top h2{font-size:30px;margin:6px 0 5px}.heading .kicker{color:var(--cc)}.tool{border-color:#343a4c;color:#c9cfe0;padding:10px;background:#1c2130}.tool.saved{color:#fed88b}.saved .icon{fill:#fed88b}.progress{margin:22px 0}.line{height:5px;background:#282f40;border-radius:20px;overflow:hidden;margin-top:8px}.line div{height:100%;background:var(--lit);border-radius:20px}.equip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.item{border:1px solid #303748;display:flex;align-items:center;background:#1b202e;border-radius:12px;overflow:hidden;min-width:0}.item.checked{border-color:#326157;background:#182c2b}.open{flex:1;min-width:0;gap:12px;padding:13px;text-align:left;align-self:stretch}.open span:not(.tile){display:block;overflow-wrap:anywhere;line-height:1.28}.open b{display:block;font-size:15px;margin-top:4px}.open small{font-size:12px}.tile{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:color-mix(in srgb,var(--tile) 12%,#101420);border:1px solid color-mix(in srgb,var(--tile) 32%,#12141c);flex-shrink:0}.check{padding:12px;margin-right:3px}.check i{display:grid;place-items:center;width:21px;height:21px;border:1.6px solid #677287;border-radius:6px}.checked i{color:#102820;background:var(--lit);border-color:var(--lit)}.checked .check svg{width:15px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 20px}.chip{padding:6px 10px;font-size:12px;border:1px solid #363a50;background:#1d2131;color:#d2d4ed;border-radius:20px}.tips{display:grid;grid-template-columns:1fr 1fr;gap:22px;border-top:1px solid var(--edge);padding-top:18px}.tips p,dialog p{font-size:14px;color:#c0c7d8;line-height:1.6;margin-top:7px}.tips b{font-size:15px}.bar{margin-top:16px}.bar button{font-size:14px;border-color:var(--edge)}.primary{background:var(--lit);color:#102920;font-weight:700}.primary:hover{background:#a3f2df}dialog{background:#151a27;color:white;border:1px solid #363f56;width:min(550px,94vw);max-height:82dvh;overflow:auto;border-radius:18px;padding:22px;box-shadow:0 25px 120px #000b}dialog::backdrop{background:#05070dbd;backdrop-filter:blur(4px)}dialog h2{font-size:23px;overflow-wrap:anywhere}dialog input,select{width:100%;background:#0c101a;border:1px solid #41495f;border-radius:9px;padding:12px 14px;margin:14px 0}dialog a{display:block;margin-top:12px;font-size:14px}dialog .result{width:100%;text-align:left;padding:14px 6px;border-bottom:1px solid var(--edge);border-radius:0}dialog .result small{display:block;margin-top:4px}.result span{overflow-wrap:anywhere}.result svg{margin:0 5px}.notice{margin:18px 0 0;color:#adb7cb;font-size:13px;line-height:1.6}footer{margin:32px 0 22px;border-top:1px solid var(--edge);padding-top:16px;font-size:13px;color:#99a3bb}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#9cf4da;border-radius:10px;color:#09261e;font-weight:600;z-index:100}button.tiny{padding:3px 6px;font-size:12px;color:#b4bfd5}button.tiny:hover{color:#fff}.hint{color:#8c98b3;font-size:12px}#savedN:empty{display:none}#savedN{color:var(--lit)}.panel h3{font-size:18px}
+@media(min-width:981px){aside{position:sticky;top:16px}}
+@media(max-width:1130px){.grid{grid-template-columns:236px minmax(0,1fr);gap:16px}.tabs button{padding:9px}.panel{padding:18px}#classes button{flex-direction:column}.open{padding:10px;gap:8px}.check{padding:9px}.tile{width:39px;height:39px}.open b{font-size:14px}}
+@media(max-width:980px){.grid{grid-template-columns:1fr;gap:0}aside,#modeinfo{display:none}.stageArea{display:flex}#classes button{flex-direction:row}.hero{margin:16px 0;min-height:165px;padding:24px}.hero p{max-width:48%}#modes{margin-bottom:0}#modes button{flex:1}header .label,kbd{display:none}.search{width:auto;margin-right:0;background:none;border-color:transparent}header button{padding:9px}.stageArea select{margin:13px 0}}
+@media(max-width:750px){.wrap{width:94%}#classes button{flex-direction:column}#modes button{flex:1 1 40%}.hero{min-height:140px;padding:18px}#sky{width:810px;left:auto;right:-118px}.hero:after{background:linear-gradient(90deg,#12122bf5,#151631bf 47%,#21173819 86%)}.hero h1{font-size:32px}.hero p{font-size:13px;max-width:58%}.hero .kicker{font-size:10px}.tips{grid-template-columns:1fr;gap:14px}.panel{padding:15px}.top h2{font-size:24px}.top{gap:5px}.tool{padding:8px}.equip{grid-template-columns:1fr;gap:8px}.open{padding:10px;gap:12px}.check{padding:14px}.hint{display:none}.progress{margin:15px 0}.bar button{padding:9px}.brand{font-size:19px}header .wrap{gap:1px;height:59px}#classes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}#classes button{font-size:12px;min-width:0;padding:7px 1px;gap:3px}#classes svg{width:21px;height:21px}.notice{font-size:12px}footer.row{flex-wrap:wrap}.top p{font-size:13px}.top .kicker{font-size:10px;letter-spacing:1px}.tile{width:41px;height:41px}.tile svg{width:29px;height:29px}dialog{padding:16px}.toast{width:max-content;max-width:95vw;font-size:13px}}
+@media(max-width:420px){.hero h1{font-size:28px}.hero p{max-width:64%}#sky{right:-130px}.top h2{font-size:22px}.brand{gap:3px}#classes button{font-size:11px}}
+</style></head>
+<body><header><div class="wrap row"><button class="brand" data-act="home"><svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 1L29 14L16 31L3 14Z" fill="#63d5c1"/><path d="M16 5l9 9-9 12-9-12z" fill="#183749"/><path d="M16 5l3 8 6 1-7 3-2 9-2-9-7-3 7-1z" fill="#c2fff3"/></svg><span>Vins <b>Atlas</b></span></button>
+<button class="search push" data-act="search" title="Поиск" aria-label="Поиск"><span data-icon="search"></span><span class="label">Найти босса или предмет</span><kbd>/</kbd></button>
+<button data-act="saved" title="Избранное" aria-label="Избранное"><span data-icon="star"></span><span class="label">Избранное</span><b id="savedN"></b></button>
+<button data-act="sources" title="Источники" aria-label="Источники"><span data-icon="book"></span><span class="label">Источники</span></button>
+</div></header>
+<div class="wrap"><section class="hero"><canvas id="sky" aria-hidden="true"></canvas><div><div class="kicker">tModLoader 1.4.4　 /　Vins Fargo 3.0</div><h1>Билды Terraria</h1><p>Выбери класс и этап. Отмечай снаряжение по мере сбора.</p></div></section>
+<nav id="modes" class="tabs" aria-label="Режим игры"></nav>
+<div class="grid"><aside><h3 class="row">Этапы игры <small class="push" id="stageN"></small></h3><div id="steps"></div></aside>
+<main id="main"><div class="stageArea"><select id="mobileSteps" aria-label="Этап игры"></select></div><nav class="tabs" id="classes" aria-label="Класс"></nav>
+<section class="panel" id="build"></section><div id="footnote" class="notice"></div></main></div>
+<footer class="row">Vins Atlas · Terraria <span class="push"></span><button data-act="sources" class="tiny">Источники и версии</button><button data-act="data" class="tiny">Мой прогресс</button></footer></div>
+<dialog id="modal" aria-labelledby="dialogname"></dialog><div id="toast" class="toast" hidden role="status"></div>
+<script>
+// Формат строки: название для поиска в игре | способ получения | источник
+const DB={}, kinds={};
+function batch(src,rows){
+ for(let line of rows.trim().split('\n')){
+   let [name,note,route]=line.trim().split('|')
+   if(DB[name]||!note) throw Error('Проверь описание '+name)
+   DB[name]={name,note,src:route||src}
+ }
+}
+batch('t',`
+Starfury|Проверь сундуки на парящих островах. Возьми зелье гравитации и средство от падения.
+Wooden Sword|Сделай у верстака из древесины. Сразу замени на клинок из руды, если успел спуститься в пещеры.
+Wooden Bow|Сделай из древесины на верстаке, добавь стрелы из дерева и камня.
+Wand of Sparking|Проверь деревянные сундуки на поверхности. На старте также подойдёт любой посох из самоцветов.
+Finch Staff|Ищи в сундуках живых деревьев. Если не повезло, сделай Abigail’s Flower своим первым призывом.
+Enchanted Boomerang|Соедини деревянный бумеранг с упавшей звездой.
+Gold Bow|Переплавь золото и сделай лук на наковальне. В платиновом мире бери Platinum Bow.
+Ruby Staff|Золотые слитки и рубины на наковальне. Альтернатива для платинового мира — Diamond Staff.
+Flinx Staff|Собери мех снежных флинксов в подземной тундре и золотые или платиновые слитки.
+Blade of Grass|Собери споры джунглей, жала и лозы. Собери меч на наковальне и сохрани для Night’s Edge.
+Minishark|Купи у оружейника. Чтобы он заселился, положи в инвентарь огнестрельное оружие или пули.
+Vilethorn|Разбей теневую сферу в Порче. В Багрянце используй Crimson Rod или Ruby Staff.
+Snapthorn|Изготовь кнут из жал, лоз и спор на наковальне. Используй вместе с Flinx Staff.
+Volcano|Переплавь адскую руду с обсидианом в адской печи. Из слитков выкуй меч.
+Molten Fury|Сделай лук из адских слитков на наковальне.
+Demon Scythe|Выбивается из демонов в Преисподней. Дай снарядам время разогнаться.
+Imp Staff|Создай из адских слитков. Отметь цель кнутом, чтобы бесы били нужного противника.
+Night's Edge|На алтаре объедини Muramasa, Blade of Grass, Volcano и Light’s Bane либо Blood Butcherer.
+Hellwing Bow|Открывай теневые сундуки в аду ключом из данжа. Обычные деревянные стрелы превращаются в летучих мышей.
+Firecracker|Добыча Стены плоти. Хорошо сочетается с редкими сильными ударами миньонов.
+Shadowflame Knife|Во время вторжения гоблинов в хардмоде побеждай гоблинов-призывателей.
+Daedalus Stormbow|Призови освящённого мимика ключом света в пустом сундуке или найди его в подземном Освящении.
+Crystal Serpent|Рыбачь в Освящении. На тесной арене осколки проще направить в цель.
+Spider Staff|Собери клыки чёрных вдов в паучьих пещерах после Стены плоти.
+Amarok|Побеждай врагов снежного биома в хардмоде. Держи цель на дистанции йо-йо.
+Megashark|Улучши Minishark с помощью нелегальных деталей, акульих плавников и душ Могущества с Уничтожителя.
+Meteor Staff|Метеоритные слитки, души Света и пыль фей. Нужна мифриловая или орихалковая наковальня и открытое небо.
+Blade Staff|Добудь у Королевы слизней. Добавь кнут с бонусом урона по отмеченной цели.
+True Night's Edge|Улучши Night’s Edge душами всех трёх механических боссов на хардмодной наковальне.
+Chlorophyte Shotbow|Скрафти из хлорофитовых слитков после трёх механических боссов.
+Rainbow Rod|Собери души Зрения и Света, кристаллы, пыль фей и рога единорогов. Создай на хардмодной наковальне.
+Optic Staff|Объедини линзы, чёрную линзу, души Зрения и святые слитки.
+Terra Blade|После Плантеры добудь сломанный меч героя у Мотрона во время затмения. Соедини его с двумя истинными мечами.
+Tactical Shotgun|После Плантеры выбей у тактического скелета в данже. Подготовь хлорофитовые пули.
+Spectre Staff|После Плантеры охоться на Ragged Caster в данже.
+Raven Staff|Побеждай Тыквенного короля в Тыквенную луну. Для призыва события сделай медальон.
+Dark Harvest|Добыча Тыквенного короля во время Тыквенной луны. Переключайся на него после призыва миньонов.
+Influx Waver|Уничтожь марсианскую тарелку во время нашествия после Голема.
+Tsunami|Победи Герцога Рыброна. Лови с трюфельным червём у океана.
+Razorblade Typhoon|Добыча Герцога Рыброна. Прицеливайся в сторону цели, затем сосредоточься на уклонении.
+Xeno Staff|После Голема спровоцируй марсианское вторжение и сбей летающую тарелку.
+Kaleidoscope|Победи Императрицу света. Подойдёт и ночная победа.
+Daybreak|Используй фрагменты Солнца на древнем манипуляторе после Культиста.
+Phantasm|Создай из вихревых фрагментов на древнем манипуляторе.
+Nebula Blaze|Создай из фрагментов туманности на древнем манипуляторе.
+Stardust Dragon Staff|Объедини фрагменты звёздной пыли на древнем манипуляторе. Дополнительные слоты удлиняют дракона.
+Meowmere|Повторные победы над Лунным лордом. Используй отражение снарядов на закрытых аренах.
+Star Wrath|Добыча Лунного лорда. Над противником нужно свободное пространство.
+S.D.M.G.|Добыча Лунного лорда. Подготовь запас хлорофитовых пуль для мобильных целей.
+Last Prism|Добыча Лунного лорда. Разгоняй луч перед длинным безопасным окном и следи за маной.
+Lunar Portal Staff|Добыча Лунного лорда. Ставь портал у точки, где босс часто разворачивается.
+Terraprisma|Победи Императрицу света, нанося весь урон днём. Если это слишком сложно, оставь Stardust Dragon Staff.
+Zenith|Собери коллекцию мечей от Copper Shortsword до Star Wrath и Meowmere. В Calamity рецепт и этап получения изменены.
+Wood armor|Базовый комплект на верстаке. На первом спуске найди руду для замены.
+Gold armor|Переплавь золотую руду. Если в мире платина, замени комплект на Platinum armor.
+Jungle armor|Собери споры, жала и лозы в подземных джунглях. Сделай три части на наковальне.
+Flinx Fur Coat|Мех флинксов, шёлк и золото либо платина у ткацкого станка. На голову и ноги надень лучшую доступную броню.
+Molten armor|Переплавь адскую руду с обсидианом. Комплект даёт защиту и бонусы ближнего боя.
+Fossil armor|Добытые в пустыне окаменелости пропусти через экстрактинатор. Нужны Sturdy Fossils.
+Meteor armor|Переплавь метеорит. Если он ещё не упал, оставь Jungle armor.
+Obsidian armor|Нужны обсидиан, шёлк и чешуя тени либо образцы ткани. Особенно полезна для игры через кнуты.
+Necro armor|Собери кости в данже и паутину в пещерах. Изготовь комплект на верстаке.
+Bee armor|Скрафти из пчелиного воска Королевы пчёл. Комплект для призывателя.
+Palladium armor|Переплавь палладий и выбери классовый шлем. Если доступен только кобальт, делай Cobalt armor.
+Spider armor|На наковальне собери комплект из клыков чёрных вдов из паучьих пещер.
+Hallowed armor|Собери святые слитки с механических боссов. В Calamity планируй полный комплект после всех трёх. Выбери шлем под класс.
+Turtle armor|Три панциря гигантских черепах и хлорофитовые слитки. Сохрани для улучшения после Голема.
+Shroomite armor|Переработай хлорофит и светящиеся грибы в автоклаве Трюфеля. Для пуль нужен Shroomite Mask, для стрел — Headgear.
+Spectre armor|Объедини хлорофит с эктоплазмой. Маска усиливает урон, капюшон пригодится для восстановления здоровья.
+Spooky armor|Собери жуткую древесину в Тыквенную луну. Переживи несколько волн или повтори событие.
+Beetle armor|Улучши черепашью броню панцирями Голема. Для защиты бери Shell, для атаки — Scale Mail.
+Solar Flare armor|Люминит и солнечные фрагменты у древнего манипулятора.
+Vortex armor|Люминит и вихревые фрагменты у древнего манипулятора.
+Nebula armor|Люминит и фрагменты туманности у древнего манипулятора.
+Stardust armor|Люминит и фрагменты звёздной пыли у древнего манипулятора.
+Hermes Boots|Проверь золотые сундуки в пещерах. Подойдут также другие ботинки с ускорением.
+Cloud in a Bottle|Ищи в золотых сундуках под землёй. Замена — любая бутылка с дополнительным прыжком.
+Band of Regeneration|Открывай золотые сундуки в пещерах.
+Shark Tooth Necklace|Побеждай кровавых зомби и капельниц во время Кровавой луны.
+Shield of Cthulhu|Открой мешок Глаза Ктулху в мире «Эксперт» или выше.
+Spectre Boots|Объедини беговые ботинки и ракетные сапоги на мастерской гоблина.
+Lightning Boots|Улучши Spectre Boots браслетом Aglet и браслетом ветра Anklet of the Wind.
+Obsidian Shield|Объедини кобальтовый щит из данжа с обсидиановым черепом.
+Terraspark Boots|Соедини Frostspark Boots и Lava Waders на мастерской гоблина. До готовности оставь Lightning Boots.
+Fairy Wings|Собери души Полёта с виверн и пыль фей в Освящении. Изготовь на хардмодной наковальне.
+Frozen Wings|Соедини ледяное перо ледяного голема и души Полёта.
+Fishron Wings|Выпадают из Герцога Рыброна. До победы оставь Frozen Wings.
+Master Ninja Gear|Совмести Tabi и Black Belt с Bone Lee в данже с комплектом Tiger Climbing Gear.
+Charm of Myths|Объедини Band of Regeneration с Philosopher’s Stone из обычного мимика.
+Worm Scarf|Мешок Пожирателя миров в «Эксперте». В мире Багрянца используй Brain of Confusion.
+Feral Claws|Ищи в сундуках деревьев джунглей и святилищах подземных джунглей.
+Magic Cuffs|Улучши Mana Regeneration Band кандалами на мастерской гоблина.
+Mana Flower|Объедини Nature’s Gift из джунглей с зельем маны.
+Pygmy Necklace|Купи у знахаря ночью после победы над Королевой пчёл.
+Warrior Emblem|Мешок или добыча Стены плоти. Для замены эмблемы проверь преобразование в мерцании.
+Ranger Emblem|Добыча Стены плоти. Эмблему другого класса можно преобразовать в мерцании.
+Sorcerer Emblem|Добыча Стены плоти. При необходимости преобразуй другую эмблему в мерцании.
+Summoner Emblem|Добыча Стены плоти. При необходимости преобразуй другую эмблему в мерцании.
+Fire Gauntlet|Улучши Mechanical Glove магмовым камнем из Преисподней.
+Sniper Scope|Соедини Rifle Scope из данжа с Destroyer Emblem после Голема.
+Celestial Emblem|Соедини Celestial Magnet с Avenger Emblem.
+Papyrus Scarab|Объедини Necromantic Scroll из Тыквенной луны с Hercules Beetle от знахаря.
+Celestial Shell|Соедини Moon Shell с Celestial Stone после Голема и солнечного затмения.
+Soaring Insignia|Мешок Императрицы света в Эксперте. В Calamity не рассчитывай на бесконечный полёт.
+`)
+batch('c',`
+Wulfrum Knife|Собери обломки Wulfrum с роботов на поверхности. Нож понадобится для Crystalline.
+Crystalline|Улучши Wulfrum Knife алмазами и упавшими звёздами.
+Lionfish|После Скелетрона открой древние сундуки в Бездне. Сначала подготовь снаряжение для погружения.
+Palladium Javelin|Изготовь из палладия в начале хардмода. При альтернативной генерации ищи руду в ящиках.
+Prismalline|Улучши Crystalline с помощью Mollusk Husk и Sea Prism из Затонувшего моря.
+Stellar Knife|Победи Astrum Aureus, затем охоться на Aries в астральном биоме.
+Radiant Star|Улучши Prismalline астральными слитками после Astrum Deus.
+Lunar Kunai|Собери люминит с Лунного лорда. Проверь остальные компоненты кинжала в Recipe Browser.
+Valediction|После Полтергаста охоться на Reaper Shark в глубоких слоях Бездны.
+Executioner's Blade|После Пожирателя богов собери космилитовые слитки и проверь рецепт на Космической наковальне.
+Refraction Rotor|В бою с экзомехами оставь Thanatos напоследок и проверь добычу.
+Galaxia|Улучши True Biome Blade после Лунного лорда. Заранее сохрани компоненты биомного клинка.
+Holy Collider|Добыча Провидения. Выбирай короткие окна сближения для прямого удара.
+Terror Blade|Победи Полтергаста в данже. Лезвия удобны при стрельбе вдоль стен.
+Dragon Rage|Победи Ярона. Держись сбоку от цели и оставляй место для отхода.
+Exoblade|Создай после экзомехов с помощью Miracle Matter. Проверь цепочку компонентов перед переработкой мечей.
+Onyx Chain Blaster|После Лунного лорда объедини Onyx Blaster и Chain Gun с люминитом и остальными материалами рецепта.
+SDFMG|Улучши S.D.M.G. после Пожирателя богов. Понадобится космилит.
+Riftburst|Улучши Phantasm космилитом и материалами усиленных лунных событий. Старое название — Phangasm.
+Heavenly Gale|После экзомехов собери компоненты лука и Miracle Matter.
+Nucleosynthesis|Оружие из фрагментов туманности. Ищи рецепт по новому имени, раньше называлось Elemental Ray.
+Eternity|Финальная магическая книга Calamity. Проверь дерево крафта после Ярона и финальной пары боссов.
+Apotheosis|Финальный том из материалов поздней Calamity. Открой полное дерево компонентов в Recipe Browser после финальной пары.
+Legion of Celestia|Улучши Blade Staff с помощью фрагментов звёздной пыли. Ранее назывался Elemental Axe.
+Endo Hydra Staff|Используй космилит и компоненты из поздних биомов после Пожирателя богов.
+Cosmic Immaterializer|После экзомехов проверь цепочку призывов и Miracle Matter в Recipe Browser.
+Desert Prowler armor|Собери челюсти Stormlion в подземной пустыне и шёлк. Полный набор открывает механику скрытности.
+Victide armor|Переработай трофеи Пустынного Бича в Sea Remains. Выбирай головной убор для своего класса.
+Aerospec armor|После Разума улья или Перфораторов добудь аэролит. Проверь классовую ветку шлема.
+Statigel armor|Победи Slime God и собери Purified Gel и Blighted Gel. Выбирай шлем по типу урона.
+Daedalus armor|После Криогена добудь крионическую руду в тундре. Если не хватает кирки, сначала продвинься по механическим боссам.
+Hydrothermic armor|Добудь Scoria в Бездне после Голема. Возьми дыхательное снаряжение и кирку подходящей мощности.
+Empyrean armor|После Лунного лорда соедини люминит с Meld Blobs для комплекта разбойника.
+Tarragon armor|После Провидения добудь Uelibloom в джунглях и добавь Divine Geodes.
+Bloodflare armor|Собери кровавые камни и Ruinous Soul после Полтергаста. Сверь шлем с классом.
+God Slayer armor|После Пожирателя богов используй космилит и Ascendant Spirit Essence. Выбирай вариант для ближнего боя, стрелка или разбойника.
+Silva armor|Для мага и призывателя после Пожирателя богов. Собери материалы усиленных событий и проверь нужный шлем.
+Auric Tesla armor|После Ярона добудь Auric Ore. Прежде чем разбирать старые комплекты, проверь цепочку улучшений.
+Coin of Deceit|Проверь рецепт из ранних металлов у Гида. Снижает порог скрытности для усиленного броска.
+Ruin Medallion|Улучши Coin of Deceit в хардмоде. При нехватке компонентов оставь монету.
+Ethereal Extorter|Купи у Бандитки после победы над Големом.
+Angel Treads|После трёх механических боссов улучши Terraspark Boots. Впереди они понадобятся для совмещённых крыльев и ботинок.
+Asgard's Valor|Улучши Ornate Shield с помощью святых слитков и Core of Calamity.
+The Community|Выпадает из Левиафана и Анахиты. Усиления растут по мере побед над боссами.
+Moon Walkers|После Лунного лорда улучши Angel Treads. В старых руководствах ищи Celestial Tracers.
+Elysian Aegis|Добыча Провидения. Сверь подсказку о месте боя в своей версии мода.
+Asgardian Aegis|После Пожирателя богов объедини Elysian Aegis и Asgard’s Valor по рецепту щита.
+Void Striders|После Пожирателя богов улучши Moon Walkers космилитом. Ранее назывались Elysian Tracers.
+Seraph Tracers|Улучши Void Striders с помощью Auric Bars после победы над Яроном.
+`)
+batch('f',`
+Agitating Lens|Трофей Глаза Ктулху в Eternity. Проверь назначение активных навыков в управлении.
+Supreme Deathbringer Fairy|Сохраняй трофеи ранних боссов Eternity, включая Agitating Lens. Проверь всю цепочку до Стены плоти. Если чего-то нет, бери Shield of Cthulhu.
+Fused Lens|Победи Близнецов с активным Eternity. Сохрани для дальнейших улучшений.
+Celestial Rune|Добыча Безумного культиста в Eternity. Добавляет снаряды при атаках.
+Gaia armor|Собери панцири Голема, грибные и спектральные слитки, жуткую древесину. Подходит для смены типа урона.
+Force of Timber|Объедини древесные зачарования после Лунного лорда. Проверь доступность станции в своей версии.
+Eridanus armor|Победи Чемпиона космоса и используй Eridanium. Учитывай смену бонусов комплекта.
+Force of Cosmos|Победи Эридануса и проверь добычу и рецепты силы космоса.
+Styx armor|Для комплекта нужны Abominable Energy с Abominationn, люминит и души механических боссов.
+Soul of the Universe|Объедини боевые души с Abominable Energy после Abominationn.
+Soul of Eternity|Финальная цель после Мутанта. Раскрой дерево рецепта и отмечай недостающие души по веткам.
+True Mutant armor|Используй Eternal Energy после победы над Мутантом. Состав рецепта зависит от активных дополнений.
+Berserker's Soul|Развивай ветку ближнего боя от эмблемы воина, сохраняя оружие и аксессуары для позднего объединения.
+Sniper's Soul|Продолжи ветку стрелка от Ranger Emblem. Проверь дерево рецепта после Лунного лорда.
+Arch Wizard's Soul|Продолжи ветку мага от Sorcerer Emblem. Сверь недостающие посохи и книги в дереве крафта.
+Conjurist's Soul|Продолжи ветку призыва от Summoner Emblem. Сохрани редкие посохи и аксессуары миньонов.
+`)
+batch('b',`
+Petrified Honeycomb|35 камня и 10 пыльцы на верстаке.
+Frosted Honeycomb|35 льда, 15 пыльцы и 8 золотых либо платиновых слитков на верстаке.
+Minihornet|Улучши Minishark жалами, лозами и пыльцой на наковальне.
+The Star Strap|Нужны упавшие звёзды, слитки золота или платины, пчелиный воск и пыльца.
+Hellfire Beemstick|Улучши Beemstick адскими слитками и пыльцой. Вариант для Порчи требует чешую тени.
+The Stinger Slinger|Деревянное йо-йо, жала, пыльца и кобальт или палладий на наковальне.
+Megahornet|Соедини Minihornet с душами Могущества и пыльцой после Уничтожителя.
+Chloro-comb|12 хлорофитовых слитков и 20 пыльцы на мифриловой или орихалковой наковальне.
+Spectral Bee Tome|12 спектральных слитков, книга и 35 пыльцы у книжного шкафа.
+The Bee Blade|Объедини True Nectar Slasher и True Stinger Scimitar с эктоплазмой и пыльцой.
+Honeycomb Of The Cosmos|Собери четыре типа фрагментов башен и Photonic Particle. Финальную сборку сделай у древнего манипулятора.
+Living Flower Crown|Сделай корону из дерева, дневноцвета и пыльцы. Дополни нагрудником и поножами Living Flower.
+Beekeeper's Veil|Собери вуаль, штаны и мантию пчеловода из шёлка, пыльцы и драгоценных слитков. Проверь вариант для своего мира.
+Wasp Head|Для трёх частей Wasp нужны пыльца и комплект материалов Порчи или Багрянца.
+Skeletal Bee Helmet|Комплект Skeletal Bee делается из костей, пчелиного воска и адских слитков.
+Bee Sniper Goggles|Для трёх частей Bee Sniper добудь шёлк, пчелиный воск и титан либо адамантит.
+Honeycomb Crusader Helmet|Собери полный комплект Honeycomb Crusader из святых слитков и пыльцы.
+Honey Hoarder Hood|Ищи также Honeyphyte Chestpiece и Honey Hoarder Leggings. Понадобятся хлорофит, эктоплазма, мёд и пыльца.
+Jar Of Honey|Используй бутылку и 20 пыльцы. Оставь для последующего улучшения.
+Starshot Pendant|Собери 10 упавших звёзд и 5 пыльцы.
+Fireshot Pendant|Улучши Starshot Pendant, добавив 15 адских слитков и 15 пыльцы.
+Honeyed Emblem|Проверь у мёда рецепт преобразования Avenger Emblem.
+Heart Of Honey|После механических боссов собери фрукты жизни, пыльцу и души Страха и Зрения.
+`)
+batch('k',`
+Wooden Clicker|Сделай у верстака из 10 единиц обычной древесины.
+Gold Clicker|Проверь рецепт из золотых слитков. В платиновом мире используй Platinum Clicker.
+Honey Glazed Clicker|Проверь ветку джунглей и Королевы пчёл. До её победы оставь Gold Clicker.
+Motherboard armor|После Скелетрона собери серебро либо вольфрам и проверь оставшиеся компоненты в Recipe Browser.
+Clicking Glove|Ранний аксессуар кликера. В Recipe Browser выбери The Clicker Class и проверь источник перчатки.
+Mouse Pad|Ищи в разделе аксессуаров The Clicker Class. Сверь рецепт и источник в установленной версии.
+Regal Clicking Glove|Сохрани ранние перчатки кликера и проверь дерево улучшений в хардмоде.
+`)
+batch('x',`
+Pearl Clutcher|После Пустынного Бича используй Sea Remains.
+Skypoint|Собери аэролитовые слитки и блоки небесных островов Sunplate Block.
+Blob Commander|После Slime God понадобятся Purified Gel и Blighted Gel.
+Ignic Clicker|Собери пять Unholy Core. Если недоступно, оставь Blob Commander.
+Starspark Pointer|Сделай из восьми Cryonic Bars после Криогена и получения подходящей кирки.
+Edenic Petal|Понадобятся Umbral Clicker, Arthur’s Clicker и Living Shards с Плантеры.
+Scoria Clicker|Переплавь руду из Бездны в 10 слитков Scoria.
+Starblight Clicker|После Astrum Deus используй 10 астральных слитков.
+Verandia Elementulip|Улучши Edenic Petal люминитом, Life Alloy и Mice Fragment.
+Twisted Duality|Соедини Pointy Clicker с восьмью Uelibloom Bars после Провидения.
+Bellatrix|Улучши Starblight Clicker материалами Бездны, Ruinous Souls и Exodium Cluster.
+Dimension Ripper|Сделай из 12 космилитовых слитков после Пожирателя богов.
+Clicker Nova|Используй Dream Clicker, шестерёнки, Core of Calamity и Auric Bars.
+Relish|После экзомехов объедини Verandia Elementulip, Profaned Rapturer и Bellatrix с Miracle Matter.
+Victide Anemonous Mask|Надень с остальными частями Victide. Для маски нужны Sea Remains.
+Aerospec Capsuit|Головной убор Aerospec для кликера. Понадобятся аэролит, перо и Sunplate Block.
+Statigel Headband|Возьми повязку кликера и две оставшиеся части Statigel. Рецепт из геля Slime God.
+Daedalus Visor|Собери Daedalus с визором из крионических слитков и Essence of Eleum.
+Hydrothermic Headsets|Шлем комплекта Hydrothermic из Scoria Bars и Essence of Havoc.
+Tarragon Biomask|Шлем кликера к Tarragon. Для него нужны Uelibloom и Divine Geodes.
+Bloodflare Clickmera Skull|Вариант Bloodflare для кликера из Bloodstone Core и Ruinous Soul.
+God Slayer Cloaker Hood|Капюшон кликера для God Slayer. Собери космилит и Ascendant Spirit Essence.
+Auric Tesla Gamer Mask|Объедини три предшествующих классовых шлема и Auric Bars. Дополни остальными частями Auric Tesla.
+Lunar Clicking Glove|Улучши Regal Clicking Glove ускорителем, люминитом и Mice Fragment.
+Cosmic Clicking Glove|Улучши Lunar Clicking Glove с помощью Finger Of Blood God и Ascendant Spirit Essence.
+`)
+batch('f',`
+Slime King's Slasher|Меч Короля слизней из Fargo’s Souls. Для первого сражения с ним возьми Enchanted Boomerang.
+Gemini Glaives|Улучшение Twinrangs с Abominable Energy. Проверь оставшиеся компоненты в дереве крафта.
+The Big Sting|Позднее оружие под дротики. Сверь ветку сборки и Energizer в рецепте своей версии.
+`)
+batch('fl',`
+Desert Scorcher|После Пустынного Бича проверь его добычу. Короткая дальность, поэтому оставь лук в запасе.
+Breath of Glacies|Выпадает из Криогена. Используй длинную струю по цели на предсказуемой траектории.
+Aurora Flare|Трофей Astrum Aureus. Периодически выпускает пробивающий самоцвет.
+Remnant of Fate|Добыча Полтергаста. Второй поток огня выходит позади персонажа.
+Plasmilegion|После победы над экзомехами ищи огнемёт в добыче. Шары выпускают пламя в разные стороны.
+`)
+const modes={v:'Vins Fargo 3.0',c:'Calamity',f:'Fargo’s Souls',i:'Infernum'}
+const classes=['Воин','Стрелок','Маг','Призыватель','Разбойник','Пчеловод','Кликер']
+const enClasses=['Melee','Ranged','Magic','Summoner','Rogue','Beekeeper','Clicker']
+const colors=['#f6ac71','#95dda2','#bd9cff','#75cfff','#ff8595','#ffce60','#73e2d7']
+const baseTips=[
+'Держись на краю радиуса удара. После рывка босса нанеси серию и сразу уходи в сторону.',
+'Готовь запас подходящих боеприпасов. Веди цель с упреждением и держи дистанцию для разворота.',
+'Трать ману сериями между атаками босса. При низкой мане дай ей восстановиться во время уклонения.',
+'Сначала заполни слоты миньонов, затем помечай цель кнутом. Для смены цели повтори удар.',
+'Оставь паузу для набора скрытности и выпусти усиленную атаку, когда цель замедляется. Проверь бонус полного комплекта.',
+'Отправляй рой в атаку в свободное окно. Перед рывком босса переходи в защиту, а сбор включай для возврата мёда.',
+'Держи цель в круге досягаемости и на прямой видимости. Двигайся параллельно боссу, чтобы курсор реже срывался.'
+]
+const stages=[
+['start','Первые минуты','Высадка · первый спуск','Поставь верстак и печь. Разведай две ближайшие пещеры, забери сундуки, кристаллы жизни и руду.'],
+['eye','До Глаза Ктулху','Король слизней · Глаз Ктулху','Построй две длинные платформы с кострами. Сохрани двойной прыжок на смену направления во время рывка.'],
+['evil','До босса зла','Пожиратель миров · Мозг Ктулху','Для Порчи бери пробивание по сегментам. В Багрянце сначала прореди прислужников и освободи центр арены.'],
+['skel','До Скелетрона','Королева пчёл · Скелетрон','После босса зла добудь адский камень. У входа в данж расчисти площадку и начинай бой в сумерках.'],
+['wall','До Стены плоти','Данж · Стена плоти','Освободи горизонтальный проход в Преисподней. Отметь конец трассы и проверь, что над ней нет низких зданий.'],
+['mech','Первые механизмы','Королева слизней · Уничтожитель','Начни с первой руды хардмода. Оставь запас высоты над землёй. Следи за зондами и не стой на линии головы червя.'],
+['twins','Остальные механизмы','Близнецы · Скелетрон Прайм','Здесь предполагается победа над Уничтожителем. У Близнецов фокусируй один глаз, чтобы не получить сразу две вторые фазы.'],
+['plant','До Плантеры','Три механизма побеждены · Плантера','Добудь хлорофит и фрукты жизни. Сделай просторную петлю в подземных джунглях. Следи, чтобы арена оставалась в биоме.'],
+['golem','До Голема','Усиленный данж · храм джунглей','Забери эктоплазму из данжа. Найди алтарь в храме, обезвредь ловушки и проверь маршруты прыжков.'],
+['cult','До Культиста','Герцог Рыброн · Императрица · Культист','В наборе учтены необязательные боссы и вторжения. Если ещё не ходил к ним, начни с экипировки прошлого этапа.'],
+['moon','До Лунного лорда','Культист побеждён · лунные башни','Сломай сначала башню своего класса, сделай оружие у манипулятора. Подготовь баффы и арену до разрушения последней.'],
+['prov','До Провидения','Стражи · Драконья стая · Провидение','Повтори Лунного лорда для люминита. Начни со стражей и оставь над ареной место для продолжительного полёта.'],
+['polter','До Полтергаста','Стражи Пожирателя · Полтергаст','Собери Uelibloom и Divine Geodes. Расширь зал в данже, сохранив стены биома, и оставь место для кругового движения.'],
+['dog','До Пожирателя богов','Старый герцог · Пожиратель богов','Собери Ruinous Souls и Bloodstone. Оставь длинную полосу для разгона, держи голову червя в поле зрения и береги рывок.'],
+['yharon','До Ярона','Усиленные события · Ярон','Собери космилит и добычу усиленных лун и затмения. Отмечай границы арены, чтобы не разворачиваться у самого края.'],
+['exo','Мехи и Каламитас','Экзомехи · Верховная ведьма','После Ярона добудь Auric Ore. На экзомехах оставь свободное вертикальное пространство, для ведьмы тренируй короткие точные движения.'],
+['end','После финальной пары','Экзомехи и Каламитас побеждены','Собери заветное оружие через Miracle Matter и поздние материалы. Проверь сборку в повторных боях или в Boss Rush.'],
+['champs','Чемпионы','После Лунного лорда · чемпионы','Для разных чемпионов используй Sigil of Champions в разных биомах. Разбирай цепочки зачарований по одной силе за раз.'],
+['eri','До Эридануса','Чемпион космоса','Подними арену в космос. Подготовь переключение оружия и следи за текущей уязвимостью босса.'],
+['abom','До Abominationn','После Чемпиона космоса','Собери Eridanium и продвинься по ветке боевых душ. Уведи бой от базы, не расходуй рывок вплотную к границе.'],
+['mutant','До Мутанта','После Abominationn','Из Abominable Energy собери Styx и заверши Soul of the Universe. Сохрани активную защиту на финальные серии атак.'],
+['eternal','После Мутанта','Финальная мастерская','Используй Eternal Energy для финальных улучшений. Открой дерево Soul of Eternity и проверь, каких веток ещё не хватает.'],
+['vassal','Одинокий вассал','Argus · The Lost Colosseum','После Культиста открой Затерянный Колизей. Бой объединяет Аргуса и Большую песчаную акулу. Сохрани ускорение на выход из зажима.'],
+['mars','XG-07 Mars','Wrath of the Gods · Солин','После экзомехов вернись к Дрейдону. Если прототип недоступен, продвинь лагерь и задания Солин.'],
+['avatar','Аватар пустоты','Wrath of the Gods · четыре саженца','Заверши задания с саженцами. Посади все четыре на красной траве у Frostblessed Seedling. Сохрани Terminus для следующего этапа.'],
+['nameless','Безымянное божество','Wrath of the Gods · Вечный сад','После Аватара используй Terminus, перейди в Вечный сад и встань под яблоней. Уменьши интенсивность визуальных эффектов, если они скрывают атаки.']
+]
+const range=n=>Array.from({length:n},(_,i)=>i)
+const paths={c:range(17),i:[...range(10),22,...range(7).map(i=>i+10)],f:[...range(11),17,18,19,20,21],v:[...range(17),17,18,19,20,21,23,24,25]}
+const count=m=>m==='f'?4:m==='v'?7:5
+const indexOf=(m,s)=>s===22?10:s>=23?16:s>=17?(m==='f'?11:16):s
+const seq=s=>s.split('|')
+const weapons=[
+seq("Wooden Sword|Enchanted Boomerang|Blade of Grass|Volcano|Night's Edge|Shadowflame Knife|Amarok|True Night's Edge|Terra Blade|Influx Waver|Daybreak|Star Wrath|Holy Collider|Terror Blade|Terror Blade|Dragon Rage|Exoblade"),
+seq("Wooden Bow|Gold Bow|Minishark|Molten Fury|Hellwing Bow|Daedalus Stormbow|Megashark|Chlorophyte Shotbow|Tactical Shotgun|Tsunami|Phantasm|Onyx Chain Blaster|Onyx Chain Blaster|Onyx Chain Blaster|SDFMG|Riftburst|Heavenly Gale"),
+seq("Wand of Sparking|Ruby Staff|Ruby Staff|Demon Scythe|Demon Scythe|Crystal Serpent|Meteor Staff|Rainbow Rod|Spectre Staff|Razorblade Typhoon|Nebula Blaze|Last Prism|Last Prism|Last Prism|Last Prism|Last Prism|Apotheosis"),
+seq("Finch Staff|Flinx Staff|Snapthorn|Imp Staff|Imp Staff|Spider Staff|Blade Staff|Optic Staff|Raven Staff|Xeno Staff|Stardust Dragon Staff|Stardust Dragon Staff|Stardust Dragon Staff|Terraprisma|Endo Hydra Staff|Endo Hydra Staff|Cosmic Immaterializer"),
+seq("Wulfrum Knife|Crystalline|Crystalline|Crystalline|Lionfish|Palladium Javelin|Prismalline|Prismalline|Prismalline|Stellar Knife|Radiant Star|Lunar Kunai|Lunar Kunai|Valediction|Executioner's Blade|Executioner's Blade|Refraction Rotor"),
+seq("Petrified Honeycomb|Frosted Honeycomb|Minihornet|Minihornet|Hellfire Beemstick|The Stinger Slinger|Megahornet|Chloro-comb|Spectral Bee Tome|The Bee Blade|Honeycomb Of The Cosmos|Honeycomb Of The Cosmos|Honeycomb Of The Cosmos|Honeycomb Of The Cosmos|Honeycomb Of The Cosmos|Honeycomb Of The Cosmos|Honeycomb Of The Cosmos"),
+seq("Wooden Clicker|Gold Clicker|Pearl Clutcher|Honey Glazed Clicker|Blob Commander|Ignic Clicker|Ignic Clicker|Starspark Pointer|Edenic Petal|Scoria Clicker|Starblight Clicker|Verandia Elementulip|Twisted Duality|Bellatrix|Dimension Ripper|Clicker Nova|Relish")
+]
+const armor=[
+seq('Wood armor|Gold armor|Gold armor|Molten armor|Molten armor|Palladium armor|Palladium armor|Hallowed armor|Turtle armor|Beetle armor|Beetle armor|Solar Flare armor'),
+seq('Wood armor|Gold armor|Fossil armor|Fossil armor|Necro armor|Palladium armor|Palladium armor|Hallowed armor|Shroomite armor|Shroomite armor|Shroomite armor|Vortex armor'),
+seq('Wood armor|Jungle armor|Jungle armor|Meteor armor|Jungle armor|Palladium armor|Palladium armor|Hallowed armor|Spectre armor|Spectre armor|Spectre armor|Nebula armor'),
+seq('Wood armor|Flinx Fur Coat|Flinx Fur Coat|Obsidian armor|Bee armor|Spider armor|Spider armor|Hallowed armor|Spooky armor|Spooky armor|Spooky armor|Stardust armor'),
+seq('Wood armor|Desert Prowler armor|Victide armor|Aerospec armor|Statigel armor|Statigel armor|Statigel armor|Daedalus armor|Daedalus armor|Hydrothermic armor|Hydrothermic armor|Empyrean armor'),
+seq("Living Flower Crown|Beekeeper's Veil|Beekeeper's Veil|Wasp Head|Skeletal Bee Helmet|Skeletal Bee Helmet|Skeletal Bee Helmet|Honeycomb Crusader Helmet|Honey Hoarder Hood|Honey Hoarder Hood"),
+seq("Wood armor|Gold armor|Victide Anemonous Mask|Aerospec Capsuit|Statigel Headband|Statigel Headband|Statigel Headband|Daedalus Visor|Daedalus Visor|Hydrothermic Headsets|Hydrothermic Headsets|Hydrothermic Headsets|Tarragon Biomask|Bloodflare Clickmera Skull|God Slayer Cloaker Hood|Auric Tesla Gamer Mask|Auric Tesla Gamer Mask")]
+const classAcc=[
+{1:'Feral Claws',5:'Warrior Emblem',7:'Fire Gauntlet'},
+{1:'Shark Tooth Necklace',5:'Ranger Emblem',9:'Sniper Scope'},
+{1:'Band of Regeneration',3:'Mana Flower',5:'Sorcerer Emblem',7:'Celestial Emblem'},
+{1:'Shark Tooth Necklace',3:'Feral Claws',4:'Pygmy Necklace',5:'Summoner Emblem',8:'Papyrus Scarab'},
+{1:'Shark Tooth Necklace',3:'Coin of Deceit',8:'Ruin Medallion',9:'Ethereal Extorter'},
+{1:'Jar Of Honey',7:'Honeyed Emblem',8:'Heart Of Honey'},
+{1:'Clicking Glove',3:'Mouse Pad',9:'Regal Clicking Glove',11:'Lunar Clicking Glove',14:'Cosmic Clicking Glove'}]
+const pick=(map,t)=>Object.entries(map).filter(([n])=>n<=t).at(-1)?.[1]
+const infer=[
+'Начни с отдельного мира «Эксперт». Для структуры Колизея и сада важна генерация с уже включённым Infernum.',
+'Разнеси платформы по высоте, чтобы уходить от цепочки рывков по диагонали. Для быстрой смены скорости оставь бутылку.',
+'Прореди мелких врагов и оставь проход для падения. Рывок лучше тратить поперёк траектории, а не вдоль неё.',
+'Сохрани длинную сторону платформ свободной. Разделяй руки и голову по высоте, вместо попытки пересечь обе атаки.',
+'Сделай длинный ровный путь. Убирай потолочные выступы и ставь метки расстояния до края мира.',
+'Для Уничтожителя приоритетнее смена высоты, чем стояние над одной точкой. Отмечай голову на миникарте.',
+'Уходи от синхронных атак Близнецов по широкой дуге и восстанавливай полёт при каждом удобном касании платформы.',
+'Расширь зал в обе стороны. Оставь пустой внутренний круг для смены направления, но не выводи арену из джунглей.',
+'Перед боем с Големом проверь, сколько места остаётся над головой. Оставь вертикальный коридор вне линии алтаря.',
+'Прибереги ускорение для смены стороны во время серии атак. После Культиста загляни в отдельный этап Аргуса.',
+'Целься в доступный глаз и сохраняй свободное пространство для большого луча. Важнее точность коротких движений.',
+'Призови Провидение у святилища в Profaned Garden. Не выходи за границу сада. В бою важны быстрые крылья и зависание.',
+'Стены данжа здесь нужны. Тренируй смену высоты между волнами, смещаясь по периметру.',
+'Выведи рывок на удобную кнопку. На заходе головы используй щит с тараном и сразу меняй высоту, не задерживаясь на теле.',
+'Перед серией рывков Ярона найди центр арены. Сохрани возможность быстро уйти вверх и не прижимайся к краям.',
+'Для ведьмы бери управляемый полёт и короткие движения. Для мехов проверь разворот на большой скорости.',
+'Для ещё одного испытания спустись на дно Бездны к Primordial Wyrm. Не забудь средства дыхания.'
+]
+const calBoss={1:'Пустынный Бич · Король слизней · Глаз Ктулху',2:'Крабулон · Пожиратель миров / Мозг Ктулху',3:'Разум улья / Перфораторы · Королева пчёл · Скелетрон',4:'Бог слизней · Стена плоти',5:'Королева слизней · Криоген · Уничтожитель',6:'Водный Бич · Близнецы · Элементаль серы · Прайм',7:'Клон Каламитас · Плантера',8:'Анахита и Левиафан · Astrum Aureus · Голем',9:'Чумная вестница · Герцог · Опустошитель · Культист',10:'Лунные башни · Astrum Deus · Лунный лорд'}
+const fargoBoss={1:'Троянская белка · Король слизней',2:'Проклятый гроб',4:'Deviantt',5:'Banished Baron',7:'Lifelight'}
+const fc={0:'Подними Mutant’s Gift у стартовой статуи и проверь выбранный режим.',1:'На механической белке можно сосредоточить урон на корпусе. Для первого боя собери базовые аксессуары в пещерах.',2:'Забери Agitating Lens из мешка Глаза. К Проклятому гробу сходи в пирамиду до босса зла.',3:'Сохраняй трофеи Eternity. Они идут в составные защитные аксессуары, даже если не нужны в текущем наборе.',4:'До стены победи Deviantt. Проверь горячие клавиши активных умений, особенно для рывка.',5:'Открой аксессуары из мешков ранних боссов Eternity и настрой их эффекты в меню Souls.',6:'После Близнецов примерь Fused Lens. Проверь, не мешают ли срабатывания дополнительных эффектов видеть атаки.',7:'Разбери бой с Lifelight отдельно. Перед Плантерой проверь активные эффекты зачарований на панели Souls.',8:'Сохраняй жуткую древесину, спектральные и грибные слитки для Gaia. Последний компонент даст Голем.',9:'Собери Gaia для быстрой смены классов. Отдельно забери Celestial Rune после Культиста.',10:'Возьми по оружию каждого базового класса. В Eternity следи за текущим типом урона во время боя с Лунным лордом.'}
+batch('c',`
+Purge Guzzler|Победи Провидение. Держи запас маны на длинные серии.
+Ghastly Visage|Добыча Полтергаста. Самонаведение и пробивание удобны на длинных целях.
+Yharim's Crystal|Редкая добыча Ярона. Если не выпал, оставь предыдущую магическую атаку.
+Telluric Glare|Добыча Провидения. Возьми обычные деревянные стрелы для особых снарядов лука.
+Daemon's Flame|Добыча Полтергаста. Лук выпускает дополнительное пламя.
+`)
+weapons[2].splice(12,4,'Purge Guzzler','Ghastly Visage','Ghastly Visage',"Yharim's Crystal")
+weapons[1].splice(12,2,'Telluric Glare',"Daemon's Flame")
+const byClass=["Berserker's Soul","Sniper's Soul","Arch Wizard's Soul","Conjurist's Soul"]
+const potions=['Regeneration Potion','Archery Potion','Magic Power Potion','Summoning Potion','Wrath Potion','Endurance Potion','Influence Potion']
+const category=['Оружие','В запасе','Броня','Передвижение','Защита и рывок','Аксессуар класса','Гибкий слот','Дополнение']
+const eq=(m,s,k)=>{
+let t=indexOf(m,s),f=m==='f',v=m==='v',e=f||v,inf=m==='i',end=s>=17&&s<=21, special=s>=23
+let main=weapons[k][t], alt=weapons[k][t-1], a=armor[k][t]|| (k===5?'Honey Hoarder Hood':t===12?'Tarragon armor':t===13?'Bloodflare armor':t===14?([2,3].includes(k)?'Silva armor':'God Slayer armor'):'Auric Tesla armor')
+if(e&&k===0&&t===2)alt="Slime King's Slasher"
+if(k===3&&t>=3)alt=pick({3:'Snapthorn',5:'Firecracker',8:'Dark Harvest',9:'Kaleidoscope'},t)
+if(t===0)alt=null
+if(t===1&&k===0)alt='Starfury'
+if(v&&k===1)alt=pick({2:'Desert Scorcher',6:'Breath of Glacies',9:'Aurora Flare',13:'Remnant of Fate',16:'Plasmilegion'},t)||alt
+if(k===6&&t===3)alt='Skypoint'
+if(k===6&&t===4)alt='Skypoint'
+if(k===6&&t===6)alt='Blob Commander'
+if(k===5&&t>=11)alt='The Bee Blade'
+if(k===5&&t===4){main='The Star Strap';alt='Hellfire Beemstick'}
+if(k===2&&t===11&&!f)alt='Nucleosynthesis'
+if(k===3&&t===11&&!f)alt='Legion of Celestia'
+if(k===3&&t===2){main='Flinx Staff';alt='Snapthorn'}
+if(k===0&&t===11&&!f)alt='Meowmere'
+if(k===2&&t===16&&inf)main='Eternity'
+if(inf&&k===1&&t===4)main='Molten Fury'
+if(inf&&t===6&&k===2)main='Crystal Serpent'
+if(inf&&t>10&&k===0&&t===12)main='Star Wrath'
+if(t===10&&f)a='Gaia armor'
+if(f&&t===11){
+main=['Zenith','S.D.M.G.','Last Prism','Stardust Dragon Staff'][k]
+alt=['Star Wrath','Phantasm','Nebula Blaze','Lunar Portal Staff'][k]
+if(s>=19)a='Eridanus armor'
+if(s>=20){a='Styx armor';if(k===0)alt='Gemini Glaives';if(k===1)alt='The Big Sting'}
+if(s===21)a='True Mutant armor'
+}
+if(v&&k<4&&(s===21||special))a='True Mutant armor'
+let move=pick({1:'Hermes Boots',3:'Spectre Boots',4:'Lightning Boots',5:'Fairy Wings',7:'Frozen Wings',9:'Fishron Wings',11:f?'Fishron Wings':'Moon Walkers',14:'Void Striders',15:'Seraph Tracers'},t)
+let guard=pick({1:'Cloud in a Bottle',2:'Shield of Cthulhu',4:e?'Supreme Deathbringer Fairy':'Shield of Cthulhu',7:f?'Supreme Deathbringer Fairy':"Asgard's Valor",8:f?'Master Ninja Gear':"Asgard's Valor",12:'Elysian Aegis',14:'Asgardian Aegis'},t)
+let acc=pick(classAcc[k],t)
+let flex=pick({1:'Band of Regeneration',2:e?'Agitating Lens':'Cloud in a Bottle',3:e?'Agitating Lens':'Worm Scarf',4:'Obsidian Shield',5:'Charm of Myths',7:e?'Fused Lens':'Charm of Myths',9:f?'Celestial Shell':"The Community",10:e?'Celestial Rune':inf?'Soaring Insignia':'The Community',11:f?'Force of Timber':'The Community'},t)
+let extra=pick({3:'Lightning Boots',5:'Lightning Boots',7:f?'Terraspark Boots':'Angel Treads',9:inf?'Soaring Insignia':'Celestial Shell',11:f?'Soaring Insignia':'Celestial Shell'},t)
+if(t===3)extra='Band of Regeneration'
+if(t===5&&!f)move='Cloud in a Bottle'
+if(t===4)extra='Worm Scarf'
+if(inf&&t>=9){flex='The Community';extra='Soaring Insignia'}
+if(v&&s===18)flex='Force of Timber'
+if(end&&s>=19){flex='Force of Cosmos'; if(k<4)acc=byClass[k]}
+if((end&&s>=20)||special)flex=s===20?'Soul of the Universe':'Soul of Eternity'
+if(v&&s===22)throw Error('Не тот режим')
+if(k===2&&t>=5&&t<9&&t!==7)flex='Mana Flower'
+if(k===5&&t>=11)extra='Honeyed Emblem'
+if(k===6&&t>=11)extra='Mouse Pad'
+if(f&&s>=20)acc='Celestial Shell'
+if(f&&t===9)extra='Soaring Insignia'
+if(v&&s>=20&&k<4)acc='The Community'
+if(k===1&&t>=9&&/Bow|Tsunami|Phantasm|Glare|Flame|Gale|Riftburst/.test(main))acc='Ranger Emblem'
+if(k===1&&v&&s>=19)acc=s===19?byClass[1]:'The Community'
+if(t===0){move=null;guard=null;acc=null;flex=null;extra=null}
+if(main===alt)alt=weapons[k].slice(0,t).reverse().find(x=>x!==main)
+if(t===2&&k===2)alt='Vilethorn'
+if(k===2&&t===1)flex='Shark Tooth Necklace'
+const used=new Set(),items=[]
+;[main,alt,a,move,guard,acc,flex,extra].forEach((name,slot)=>{
+ if(name&&!used.has(name)){if(!DB[name])throw Error('item '+name);used.add(name);items.push({name,slot})}
+})
+return items
+}
+function advice(m,s,k){
+const t=indexOf(m,s),v=m==='v',e=v||m==='f'
+let info=stages[s][3]
+if(m==='i'&&s<17)info=infer[s]
+if(e&&fc[s])info+=' '+(v&&s===0?'Выбери Eternity-Revengeance в меню сложности Calamity.':fc[s])
+if(m!=='f'&&s===3&&(k===4||k===6))info+=' Для аэролита сначала победи Разум улья или Перфораторов в броне прошлого этапа.'
+if(s===4&&(k===4||k===6))info+=' До победы над Богом слизней используй предыдущий комплект. После боя собери Statigel.'
+if(v&&s===4)info+=' После Скелетрона найди Солин и помоги ей с телескопом.'
+if(v&&s===17)info='Ветка чемпионов идёт параллельно Calamity. Здесь приведён запасной маршрут после финальной пары. Если идёшь раньше, возьми снаряжение своего текущего этапа.'
+if(v&&s===23)info+=' В этом маршруте Мутант уже побеждён. Если начинаешь раньше, оставь экипировку этапа после финальной пары.'
+if(t===5&&m!=='f')info+=' До первой механики при изменённой генерации руд Крылья феи могут быть недоступны. Пока оставь прыжок из бутылки.'
+let tip=baseTips[k]
+if(k===5&&t>10)tip='После башен сохраняем Honeycomb Of The Cosmos. Отдельную линию пчеловода до финала Fargo подтвердить не удалось. Если урона мало, переключись на билд призывателя этого этапа.'
+if(k===6&&t>=11)tip+=' Это ветка Calamity Clickers. Отдельный Fargo’s Mod Clickers в версии 3 не подключён.'
+if(s===10&&e)tip+=' Для смены урона во время боя держи Daybreak, Phantasm, Nebula Blaze и Stardust Dragon Staff на соседних клавишах.'
+if(s===0)tip+=' Аксессуары появятся после первого спуска в пещеры.'
+if(k===1&&t>0)tip+=' Для лука бери стрелы, для огнемёта нужен гель. На хардмодных пушках сгодятся хлорофитовые пули после механиков.'
+if(k===4&&s===0)tip='Собери обломки Wulfrum. Скрытые удары раскроются после перехода на полный комплект брони разбойника.'
+return [info,tip]
+}
+function targets(m,s){
+let b=m==='f'?stages[s][2]:(calBoss[s]||stages[s][2])
+if(m==='f'&&s===1)b='Глаз Ктулху'
+if((m==='f'||m==='v')&&fargoBoss[s])b=[...new Set((fargoBoss[s]+' · '+b).split(' · '))].join(' · ')
+return b
+}
+const allBuilds=Object.keys(modes).flatMap(m=>paths[m].flatMap(s=>range(count(m)).map(k=>({m,s,k,items:eq(m,s,k)}))))
+
+// Pixel landscape painted on a low resolution grid, independent of network assets.
+function night(){
+ const el=document.querySelector('#sky'),d=el.getContext('2d'),W=560,H=101
+ el.width=W;el.height=H
+ let seed=240185,rand=()=> (seed=seed*16807%2147483647)/2147483647
+ const r=(x,y,w,h,c)=>{d.fillStyle=c;d.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+ let g=d.createLinearGradient(0,0,0,H)
+ ;['#191438','#332767','#7753a0','#f08c92','#5f408b'].forEach((x,i)=>g.addColorStop(i/4,x))
+ r(0,0,W,H,g)
+ let glow=d.createRadialGradient(407,35,4,407,35,74)
+ glow.addColorStop(0,'#fff49591');glow.addColorStop(1,'#ed8cdb00');r(300,0,220,H,glow)
+ for(let i=0;i<215;i++){let x=rand()*W,y=rand()*57,c=['#edc8f6','#948cd2','#ffebcc'][i%3];r(x,y,1,1,c);if(i%23===0){r(x-1,y,3,1,c);r(x,y-1,1,3,c)}}
+ for(let i=-19;i<=19;i++){let a=Math.round(Math.sqrt(365-i*i));r(407-a,34+i,a*2+1,1,i>7?'#ffdfbe':'#fff0cf')}
+ for(let i=0;i<11;i++){let x=400+rand()*16,y=23+rand()*20;r(x,y,3,1,'#ffe5c4');r(x-1,y+1,3,2,'#ffe5c4')}
+ for(let i=0;i<35;i++){let x=rand()*W,y=12+rand()*47,c=y>38?'#ffb4c48a':'#cfabef50';r(x,y,rand()*37+7,1,c);r(x+5,y-1,rand()*17+4,1,c);r(x+11,y-2,6,1,c)}
+ function pine(x,y,h,base,lit){
+  r(x-1,y-h,2,h,base)
+  for(let j=1;j<h*.83;j++){let w=Math.floor(j*.24*(.5+(j%Math.ceil(h*.18))/h*3)+.6);r(x-w,y-h+j,w*2+1,1,base);if(lit&&j%3!==0)r(x-w,y-h+j,Math.max(1,w*.38),1,lit)}
+ }
+ for(let l=0;l<3;l++)for(let x=0;x<W;x++){
+ let y=Math.round(56+l*10+Math.sin(x*.069+l)*6+Math.cos(x*.157+l)*3+Math.sin(x*.32)*1.3+rand()*2 - Math.abs(x-410)*.058)
+ let c=['#674a91','#443475','#30275d'][l];r(x,y,1,H-y,c);if(rand()<.19&&l>0)pine(x,y+1,4+rand()*9,c)
+ }
+ r(0,75,W,26,'#685099')
+ for(let i=0;i<340;i++){let y=75+rand()*26,x=rand()*W;r(x,y,rand()*12+1,1,Math.abs(x-405)<rand()*39?'#f9b2bd':['#423d7e','#895d9d','#c079a9'][i%3])}
+ for(let x=0;x<W;x++){let y=88-8*Math.cos((x-491)/49)-4*Math.sin(x*.054)+rand()*2;if(x<355||x>438){r(x,y,1,H-y,'#181a40');if(rand()<.25)pine(x,y,13+rand()*22,'#1d1c47','#2c2856')}}
+ function roof(x,y,w,h){
+  r(x-w*.5,y,w,h,'#2d2041');r(x-w*.5,y,2,h,'#975475')
+  for(let j=0;j<w*.58;j++){let a=1+Math.floor(j*1.12);r(x-a,y-w*.51+j,a*2,2,'#211837');r(x-a+1,y-w*.51+j,Math.max(1,a*.4),1,j%3?'#9e597b':'#e38a88')}
+  for(let i=0;i<w/8;i++){let a=x-w*.5+3+7*i;r(a,y+4,3,5,'#ffaf68');r(a,y+4,1,3,'#fff4ae');r(a-1,y+6,5,1,'#9a5365')}
+ }
+ r(464,25,4,35,'#2a1f45')
+ for(let i=0;i<10;i++)r(468+i,25+Math.floor(i/5),1,6-i*.35,'#ff9b79')
+ roof(466,46,22,39);roof(451,62,16,22);roof(481,57,16,29)
+ for(let x=441;x<505;x++){let y=78+Math.floor(Math.sin(x*.22)*1.4);r(x,y,1,24,'#161733');r(x,y,1,2,'#87538a')}
+ for(let x of [18,256,297,311,512,530,556])pine(x,102,31+rand()*44,'#11122b','#262144')
+ for(let i=0;i<48;i++)r(475+rand()*85,54+rand()*43,1,1,'#ffbd80')
+}
+const pixels=[
+['.............33.','............323.','...........3223.','..........3221..','.........3221...','........3221....','.......3221.....','...4..3221......','...443221.......','....4411........','....144.........','...11.44........','..11...4........','.44.............','.44.............','................'],
+['...44...........','.....44.....33..','.......44..333..','........443..3..','.........443....','........3.44....','.......3...44...','......3....44...','.....3.....44...','....3......44...','...3......44....','..3......44.....','.33.....44......','.......44.......','.....44.........','...44...........'],
+['..........2.....','.....3...232....','........23332...','.......2333322..','........233221..','...2....12221...','........441..3..','......3444......','......44..2.....','.....44.........','....44.......3..','...44...........','..44............','.44.............','..4.............','................'],
+['......222.......','....2233322.....','...233333332....','..23333333332...','..23311331132...','..23311331132...','..23333333332...','..22331113322...','...222333222....','....1122211.....','....2211122.....','...22.222.22....','..22..222..22...','.....22.22......','.....2...2......','................'],
+['............32..','..........3322..','........33222...','.......332221...','......332221....','.....332221.....','....332221......','..4.32221.......','..444111........','...1444.........','...11.44........','..11...4........','.44.............','.44.............','................','................'],
+['...3.......3....','..333.....333...','.33333...33333..','.33333...33333..','..33333.33333...','...222222222....','..22112211222...','.2221122112232..','.2221122112232..','11221122112222..','..22112211222...','...222222222....','.....11..11.....','................','................','................'],
+['..3.............','..33............','..323...........','..3223..........','..32223.........','..322223........','..3222223.......','..32222223......','..322222223.....','..3222233333....','..3223223.......','..323.3223......','..33...3223.....','........323.....','.........3......','................'],
+['....222..222....','..22332..23322..','.23333222233221.','.22333333332221.','.22222222222221.','..112222222211..','...1223333221...','...1222222221...','...1222122221...','...1222122221...','...1222122221...','...1222122221...','...1222122221...','....11111111....','................','................'],
+['.....3333.......','....33333.......','....22222.......','....22222.......','....22222.......','....22222.......','....12222.......','....1222222.....','....12222222....','....122233322...','....122222222...','....144444444...','....111111111...','................','................','................'],
+['.......33.......','.....332233.....','...3322222233...','..332224422233..','..322244442221..','..322224422221..','..322224422221..','..322224422221..','..322224422221..','...2222442221...','....22244221....','.....222221.....','......2221......','.......11.......','................','................'],
+['..33........33..','...33......33...','....33....33....','.....33..33.....','......3443......','.....442244.....','....44233244....','....42333224....','....42232224....','.....422224.....','......4224......','.......44.......','................','................','................','................']]
+function pix(n,c,size=30){
+ const pal=['', '#494463',c,'#fff2d8','#efa557']
+ let a=pixels[n],p=''
+ for(let j=1;j<5;j++){let line='';a.forEach((row,y)=>Array.from(row).forEach((v,x)=>{if(+v===j)line+='M'+x+' '+y+'h1v1h-1Z'}));if(line)p+='<path fill="'+pal[j]+'" d="'+line+'"/>'}
+ return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 16 16" shape-rendering="crispEdges">'+p+'</svg>'
+}
+
+const $=s=>document.querySelector(s),modal=$('#modal')
+const glyphs={search:'M16.6 16.6 21 21 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z',star:'M12 2 15 8.6 22 9.5 17 14.5 18.2 21.5 12 18 5.8 21.5 7 14.5 2 9.5 9 8.6Z',book:'M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20',close:'M6 6 18 18M6 18 18 6',copy:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',ok:'M4 12 9 17 20 6',next:'M8 5 15 12 8 19',prev:'M16 5 9 12 16 19',arrow:'M6 18 18 6M7 6H18V17'}
+function icon(i){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[i]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon))
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+const key=(m,s,k)=>[m,stages[s][0],enClasses[k].toLowerCase()].join('/')
+const byId=new Map(allBuilds.map(b=>[key(b.m,b.s,b.k),b]))
+let prefs={last:'v/eye/melee',checks:[],saved:[]},persist=true,showTimer
+try{const loaded=JSON.parse(localStorage.getItem('vins3')||'null');if(loaded&&Array.isArray(loaded.checks)&&Array.isArray(loaded.saved))prefs=loaded}catch{persist=false}
+function save(){try{localStorage.setItem('vins3',JSON.stringify(prefs))}catch{persist=false}}
+function toast(t){clearTimeout(showTimer);$('#toast').textContent=t;$('#toast').hidden=false;showTimer=setTimeout(()=>$('#toast').hidden=true,2600)}
+let cur=byId.get(location.hash.slice(1))||byId.get(prefs.last)||byId.get('v/eye/melee')
+const origin={t:'Terraria',c:'Calamity',f:'Fargo’s Souls',b:'Bombus Apis',k:'The Clicker Class',x:'Calamity Clickers',fl:'Calamity Flamethrowers'}
+const sections=['До хардмода','Хардмод','После Лунного лорда','Чемпионы и души','Wrath of the Gods']
+function group(s){return s<5?0:s<=10||s===22?1:s<=16?2:s<=21?3:4}
+function id(b=cur){return key(b.m,b.s,b.k)}
+function done(item,b=cur){return prefs.checks.includes(id(b)+'|'+item.name)}
+const num=i=>String(i+1).padStart(2,'0')
+function render(scroll=false){
+let {m,s,k,items}=cur,route=paths[m],idx=route.indexOf(s),t=indexOf(m,s),color=colors[k]
+prefs.last=id();save()
+document.title=classes[k]+' · '+stages[s][1]+' — '+modes[m]+' | Vins Atlas'
+document.documentElement.style.setProperty('--cc',color)
+$('#savedN').textContent=prefs.saved.length||''
+$('#modes').innerHTML=Object.entries(modes).map(([x,v],n)=>'<button data-mode="'+x+'" aria-pressed="'+(x===m)+'" class="'+(x===m?'on':'')+'"><i class="dot" style="--tone:'+['#72e7c1','#ff7576','#e4ac61','#c89cff'][n]+'"></i>'+v+'</button>').join('')+'<span id="modeinfo">'+route.length+' этапов　·　'+count(m)+' '+(count(m)===4?'класса':'классов')+'</span>'
+$('#classes').innerHTML=classes.slice(0,count(m)).map((v,i)=>'<button data-class="'+i+'" aria-pressed="'+(k===i)+'" class="'+(k===i?'on':'')+'">'+pix(i,colors[i],24)+v+'</button>').join('')
+let steps='',mobile='',prev=-1
+route.forEach((z,n)=>{
+ let g=group(z),yes=byId.get(key(m,z,k)).items.every(i=>prefs.checks.includes(key(m,z,k)+'|'+i.name))
+ if(g!==prev){steps+='<div class="group">'+sections[g]+'</div>';mobile+=(n?'</optgroup>':'')+'<optgroup label="'+sections[g]+'">';prev=g}
+ steps+='<button data-stage="'+z+'" class="'+(yes?'yes ':'')+(z===s?'on':'')+'" '+(z===s?'aria-current="step"':'')+'><span class="num">'+(yes?'✓ ':num(n))+'</span>'+stages[z][1]+(z===s?'<span class="push">'+icon('next')+'</span>':'')+'</button>'
+ mobile+='<option value="'+z+'" '+(z===s?'selected':'')+'>'+num(n)+' · '+stages[z][1]+(yes?' ✓':'')+'</option>'
+})
+$('#stageN').textContent=(idx+1)+' / '+route.length;$('#steps').innerHTML=steps;$('#mobileSteps').innerHTML=mobile+'</optgroup>'
+const active=$('#steps .on'),root=$('#steps')
+if(active.offsetTop-root.offsetTop+active.offsetHeight>root.scrollTop+root.clientHeight||active.offsetTop-root.offsetTop<root.scrollTop)root.scrollTop=active.offsetTop-root.offsetTop-root.clientHeight/2
+const star=prefs.saved.includes(id()),progress=items.filter(i=>done(i)).length,tips=advice(m,s,k)
+let buffs=['Ironskin Potion','Regeneration Potion','Swiftness Potion']
+if(t>0&&k!==1)buffs.push(potions[k])
+if(k===1){
+ for(let {name,slot} of items){
+  if(slot>1)continue
+  if(DB[name].src==='fl'){buffs.push('Gel');continue}
+  if(/Bow|Fury|Shotbow|Tsunami|Phantasm|Glare|Flame|Gale|Riftburst/.test(name)){
+    buffs.push('Archery Potion',/Hellwing|Telluric/.test(name)?'Wooden Arrow':t<5?'Flaming Arrow':'Holy Arrow')
+  }else buffs.push(t>=7?'Chlorophyte Bullet':'Musket Ball')
+ }
+}
+if(k===2)buffs.push('Mana Regeneration Potion')
+if(t>=5)buffs.push('Lifeforce Potion')
+if(t>=8)buffs.push('Endurance Potion')
+buffs=[...new Set(buffs)]
+$('#build').innerHTML='<div class="top row"><div class="heading"><div class="kicker">'+classes[k]+'　/　Этап '+num(idx)+'</div><h2>'+stages[s][1]+'</h2><p class="dim">'+targets(m,s)+'</p></div><button class="tool push '+(star?'saved':'')+'" data-act="bookmark" title="Избранное" aria-label="В избранное" aria-pressed="'+star+'">'+icon('star')+'</button><button class="tool" data-act="share" title="Поделиться" aria-label="Ссылка на билд">'+icon('copy')+'</button></div>'+
+'<div class="progress"><div class="row"><small>Собрано <b style="color:var(--lit)">'+progress+' из '+items.length+'</b></small><button data-act="reset" class="tiny push" '+(!progress?'disabled':'')+'>Сбросить</button></div><div class="line"><div style="width:'+(progress*100/items.length)+'%"></div></div></div>'+
+'<div class="row"><h3>Экипировка</h3><span class="hint push">Нажми на предмет для подробностей</span></div><div class="equip">'+items.map(({slot,name},i)=>{
+const col=[color,color,'#b19bfb','#7db9ff','#76ddc3','#ffd582','#ea92b8','#a3d4f8'][slot],checked=done(items[i])
+return '<div class="item '+(checked?'checked':'')+'"><button class="open" data-item="'+i+'"><span class="tile" style="--tile:'+col+'">'+pix(slot<2?k:Math.min(10,slot+5),col,32)+'</span><span><small>'+category[slot]+'</small><b>'+esc(name)+'</b></span></button><button class="check" aria-label="Собрано · '+esc(name)+'" aria-pressed="'+checked+'" data-check="'+i+'"><i>'+(checked?icon('ok'):'')+'</i></button></div>'
+}).join('')+'</div><h3>Подготовка</h3><div class="chips">'+buffs.map(x=>'<button class="chip" data-buff="'+x+'">'+x+'</button>').join('')+'</div>'+
+'<div class="tips"><div><b>Порядок действий</b><p>'+tips[0]+'</p></div><div><b>Тактика · '+classes[k]+'</b><p>'+tips[1]+'</p></div></div>'+
+'<div class="bar row"><button data-stage="'+(route[idx-1]??0)+'" '+(idx===0?'disabled':'')+'>'+icon('prev')+'Назад</button><button class="push primary" '+(idx===route.length-1?'data-act="home">К началу':'data-stage="'+route[idx+1]+'">Дальше')+icon('next')+'</button></div>'
+$('#footnote').textContent=({f:'Самостоятельный Fargo’s Souls в Eternity, без Calamity.',c:'Обычная Calamity. Ориентир — Эксперт и Revengeance.',i:'Calamity с Infernum. Рекомендации для одиночной игры в отдельном мире.',v:'Vins Fargo 3.0 · Eternity-Revengeance. Маршрут объединяет несколько независимых цепочек. Сверяй порядок с Boss Checklist.'})[m]+' Комплект рассчитан на конец этапа. Для промежуточных боссов подойдёт снаряжение предыдущего этапа.'+(persist?'':' Браузер не разрешает хранение прогресса.')
+if(scroll)$('#modes').scrollIntoView({block:'start'})
+}
+function jump(m,s,k,scroll=true){
+if(modal.open)modal.close()
+if(!paths[m].includes(s))s=s===22?10:m==='f'?17:16
+if(k>=count(m)){k=0;toast('В этом режиме класс недоступен. Выбран воин.')}
+cur=byId.get(key(m,s,k));let hash='#'+id()
+if(location.hash!==hash){try{history.pushState(null,'',hash)}catch{location.hash=hash}}
+render(scroll)
+}
+function popup(name,body){
+modal.innerHTML='<div class="row"><h2 id="dialogname">'+esc(name)+'</h2><button class="tool push" aria-label="Закрыть" data-act="close">'+icon('close')+'</button></div>'+body
+if(!modal.open)modal.showModal()
+modal.scrollTop=0
+}
+const a=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>'
+const workshop=i=>'https://steamcommunity.com/sharedfiles/filedetails/?id='+i
+function wiki(name,src){
+let domain={t:'terraria',c:'calamitymod',f:'fargosmods',k:'terrariamods'}[src]||'terraria'
+return 'https://'+domain+'.wiki.gg/wiki/Special:Search?search='+encodeURIComponent((src==='k'?'Clicker Class ':'')+name)
+}
+function detail(i){
+let {name,slot}=cur.items[i],{note,src}=DB[name]
+let href=({x:3184307602,b:2847081688,fl:2825033995})[src]
+let guide=href?a(workshop(href),origin[src]+' в мастерской'):a(wiki(name,src),'Найти в вики · '+origin[src])
+if(src==='x'||src==='b')guide+=a('https://github.com/'+(src==='x'?'ClamityTeam/CalamityClickers':'SkippZzMods/Bombus-Apis-Bee')+'/search?q='+encodeURIComponent(name),'Поиск в исходниках мода')
+popup(name,'<p class="kicker">'+category[slot]+' · '+origin[src]+'</p><p>'+esc(note)+'</p>'+(slot===2?'<p>Собери полный набор. У комплектов с несколькими шлемами проверь тип урона в подсказке.</p>':'')+'<p>В Recipe Browser выбери '+origin[src]+' и найди предмет по английскому названию. Рецепты зависят от версии.</p>'+guide+'<div class="row bar"><button class="tool" data-act="itemcopy">Копировать</button><button class="primary push" data-check="'+i+'">'+(done(cur.items[i])?'Снять отметку':'Собрано')+'</button></div>')
+}
+function result(b,extra=''){
+return '<button class="result" data-jump="'+id(b)+'">'+pix(b.k,colors[b.k],28)+'<span>'+classes[b.k]+' · '+stages[b.s][1]+'<small>'+modes[b.m]+(extra?' · '+esc(extra):'')+'</small></span><span class="push">'+icon('next')+'</span></button>'
+}
+function search(){
+popup('Найти билд','<input id="q" placeholder="Босс, класс, мод или предмет" autocomplete="off" aria-label="Поиск по всем режимам"><div id="found"></div>')
+let q=$('#q')
+const run=()=>{
+let t=q.value.toLowerCase().replaceAll('ё','е').trim()
+for(let [from,to] of Object.entries({'фарго':'fargo','каламити':'calamity','инфернум':'infernum','винс':'vins','кликер':'clicker','саммонер':'summoner','рога':'rogue'}))t=t.split(/\s+/).map(w=>w===from?to:w).join(' ')
+let rr=allBuilds.filter(b=>{
+ let {m,s,k,items}=b
+ let str=[modes[m],classes[k],enClasses[k],targets(m,s),stages[s][0],stages[s][1],...items.map(x=>x.name+' '+origin[DB[x.name].src])].join(' ').toLowerCase().replaceAll('ё','е')
+ return t.split(/\s+/).every(word=>str.includes(word))
+}).sort((a,b)=>Number(b.m===cur.m)-Number(a.m===cur.m))
+$('#found').innerHTML=t?'<small>Найдено · '+rr.length+'</small>'+rr.map(b=>result(b,b.items.find(x=>x.name.toLowerCase().includes(t))?.name||b.items[0].name)).join(''):'<p>Попробуй «Ярон», «пчеловод», «Terra Blade» или «Fargo маг». Поиск работает по всем четырём режимам.</p>'
+}
+q.oninput=run;run();q.focus()
+}
+function sources(){
+popup('О справочнике','<p>'+allBuilds.length+' рекомендаций по этапам. Это авторские варианты экипировки. У разных режимов есть общие предметы. Собственный порядок прохождения можно сверить с Boss Checklist.</p><p>Основа — tModLoader 1.4.4, Calamity, Fargo’s Souls Returnal и сборка Vins Fargo 3.0. Дата подбора — 27.12.2026. Часть сочетаний ещё не проверена в игре.</p>'+
+[['https://terraria.wiki.gg/wiki/Guide:Class_setups','Terraria · этапы и классы'],['https://calamitymod.wiki.gg/wiki/Guide:Class_setups','Calamity · экипировка'],['https://calamitymod.wiki.gg/wiki/Guide:Mod_progression','Calamity · порядок боссов'],['https://fargosmods.wiki.gg/wiki/Eternity_Advisor','Fargo’s Souls · Eternity Advisor'],['https://fargosmods.wiki.gg/wiki/Bosses','Fargo’s Souls · боссы'],[workshop(3044249615),'DLC Calamity + Fargo’s Souls'],['https://infernummod.wiki.gg/wiki/Bosses','Infernum · боссы'],['https://infernummod.wiki.gg/wiki/Rebalanced_items','Infernum · изменения предметов'],['https://terrariamods.wiki.gg/wiki/Wrath_of_the_Gods/Progression','Wrath of the Gods · сюжет'],['https://terrariamods.wiki.gg/wiki/Clicker_Class/Guide:Clicker','Кликер · классовая вики'],['https://github.com/ClamityTeam/CalamityClickers','Calamity Clickers · рецепты'],['https://github.com/SkippZzMods/Bombus-Apis-Bee','Bombus Apis · рецепты'],[workshop(2825033995),'Огнемёты Calamity']].map(([x,y])=>a(x,y)).join('')+'<p>Vins Atlas — неофициальный фанатский справочник. Оформление и пиктограммы созданы для этого сайта. Имена предметов даны на английском для удобства поиска.</p>')
+}
+async function copy(v){try{await navigator.clipboard.writeText(v);toast('Скопировано')}catch{popup('Скопируй текст','<input aria-label="Значение" readonly value="'+esc(v)+'">');modal.querySelector('input').select()}}
+function flip(list,x){let n=list.indexOf(x);if(n<0)list.push(x);else list.splice(n,1)}
+function actions(e){
+let btn=e.target.closest('button');if(!btn||btn.disabled)return
+let d=btn.dataset,{m,s,k,items}=cur
+if(d.mode)return jump(d.mode,s,k,false)
+if(d.class!==undefined)return jump(m,s,+d.class,false)
+if(d.stage!==undefined)return jump(m,+d.stage,k)
+if(d.jump){const b=byId.get(d.jump);if(b)jump(b.m,b.s,b.k);return}
+if(d.item!==undefined)return detail(+d.item)
+if(d.check!==undefined){
+ if(modal.open)modal.close()
+ flip(prefs.checks,id()+'|'+items[d.check].name);render()
+ $('#build [data-check="'+d.check+'"]').focus({preventScroll:true});return
+}
+if(d.buff)return popup(d.buff,'<p>Расходник для подготовки. Проверь подходящий тип оружия перед крафтом.</p>'+a(wiki(d.buff,d.buff==='Influence Potion'?'k':'t'),'Источник и рецепт'))
+switch(d.act){
+case 'home': jump(m,0,k);break
+case 'close':modal.close();break
+case 'itemcopy':copy($('#dialogname').textContent);break
+case 'bookmark':flip(prefs.saved,id());render();toast(prefs.saved.includes(id())?'Билд сохранён':'Убрано из избранного');break
+case 'saved':popup('Избранное',prefs.saved.filter(x=>byId.has(x)).map(x=>result(byId.get(x))).join('')||'<p>Нажми на звезду в заголовке билда, чтобы добавить его сюда.</p>');break
+case 'share':copy(location.protocol==='file:'?[modes[m],classes[k],stages[s][1],...items.map(i=>category[i.slot]+' — '+i.name)].join('\n'):location.href.split('#')[0]+'#'+id());break
+case 'search':search();break
+case 'sources':sources();break
+case 'reset':popup('Снять отметки?','<p>Только для билда «'+classes[k]+' · '+stages[s][1]+'» в '+modes[m]+'.</p><button class="primary bar" data-act="resetok">Снять отметки</button>');break
+case 'resetok':prefs.checks=prefs.checks.filter(x=>!x.startsWith(id()+'|'));modal.close();render();break
+case 'data':popup('Мой прогресс','<p>Собрано предметов по билдам — '+prefs.checks.length+'. В избранном — '+prefs.saved.length+'. Отметки сохраняются в этом браузере отдельно для каждого билда.</p><button class="tool bar" data-act="export">Скачать копию JSON</button><label><p>Восстановить копию и объединить с текущими отметками</p><input type="file" id="import" accept=".json"></label>');break
+case 'export':{let link=document.createElement('a');link.download='Vins-progress.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(prefs)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);break}
+}}
+document.addEventListener('click',actions)
+document.addEventListener('change',async e=>{
+ if(e.target.id==='mobileSteps')jump(cur.m,+e.target.value,cur.k,false)
+ if(e.target.id==='import'&&e.target.files[0])try{
+ let file=e.target.files[0];if(file.size>1000000)throw Error()
+ let data=JSON.parse(await file.text())
+ if(!Array.isArray(data.checks)||!Array.isArray(data.saved))throw Error()
+ let allowed=new Set(allBuilds.flatMap(b=>b.items.map(it=>id(b)+'|'+it.name)))
+ prefs.checks=[...new Set([...prefs.checks,...data.checks.filter(x=>allowed.has(x))])]
+ prefs.saved=[...new Set([...prefs.saved,...data.saved.filter(x=>byId.has(x))])]
+ modal.close();render();toast('Прогресс объединён')
+ }catch{popup('Файл не прочитан','<p>Выбери файл JSON, выгруженный через «Мой прогресс».</p>')}
+})
+document.addEventListener('keydown',e=>{if(!modal.open&&(e.key==='/'||(e.ctrlKey&&e.code==='KeyK'))){e.preventDefault();search()}})
+window.onhashchange=()=>{let b=byId.get(location.hash.slice(1));if(b){if(modal.open)modal.close();cur=b;render()}}
+night();render()
+
+</script></body></html>
